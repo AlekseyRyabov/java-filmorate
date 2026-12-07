@@ -1,12 +1,46 @@
 package ru.yandex.practicum.filmorate.model;
 
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+import java.time.LocalDate;
+import lombok.Builder;
+import lombok.Value;
+import ru.yandex.practicum.filmorate.constraints.MinDate;
 
 /**
  * Film.
  */
-@Getter
-@Setter
+@Value
+@Builder(toBuilder = true)
 public class Film {
+
+    /**
+     * идентификатор.
+     */
+    Long id;
+
+    /**
+     * название.
+     */
+    @NotBlank(message = "Название фильма не может быть пустым")
+    String name;
+
+    /**
+     * описание.
+     */
+    @Size(max = 200, message = "максимальная длина описания фильма — 200 символов")
+    String description;
+
+    /**
+     * дата релиза.
+     */
+    @MinDate(value = "1895-12-28", message = "дата релиза фильма — не раньше 28 декабря 1895 года")
+    LocalDate releaseDate;
+
+    /**
+     * продолжительность фильма в минутах.
+     */
+    @Positive(message = "Продолжительность фильма должна быть положительной")
+    long duration;
 }
