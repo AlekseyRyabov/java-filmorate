@@ -1,6 +1,7 @@
 package ru.yandex.practicum.filmorate.model;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
@@ -36,6 +37,7 @@ public class Film {
      * дата релиза.
      */
     @MinDate(value = "1895-12-28", message = "дата релиза фильма — не раньше 28 декабря 1895 года")
+    @NotNull
     LocalDate releaseDate;
 
     /**
