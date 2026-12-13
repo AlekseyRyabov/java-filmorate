@@ -6,6 +6,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.Builder;
 import lombok.Value;
 
@@ -46,5 +48,10 @@ public class User {
     @PastOrPresent(message = "дата рождения не может быть в будущем")
     @NotNull
     LocalDate birthday;
+
+    /**
+     * Id друзей.
+     */
+    Set<Long> friends = new HashSet<>();
 
 }
