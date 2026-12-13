@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.Builder;
 import lombok.Value;
 import ru.yandex.practicum.filmorate.constraints.MinDate;
@@ -45,4 +47,10 @@ public class Film {
      */
     @Positive(message = "Продолжительность фильма должна быть положительной")
     long duration;
+
+    /**
+     * id пользователей, поставивших лайк.
+     */
+    Set<Long> userIds = new HashSet<>();
+
 }
